@@ -14,6 +14,8 @@ data class TabSpec(
     /** 这个页面顶部要不要原生搜索框 */
     val searchable: Boolean = false,
     val searchUrl: ((String) -> String)? = null,
+    /** 这个页面要不要贴底操作栏（点赞 / 收藏 / 评论 / 分享） */
+    val showActions: Boolean = false,
 )
 
 enum class TabIcon { Home, Play, Search, Message, Profile }
@@ -22,6 +24,8 @@ data class AppProfile(
     val id: String,
     val name: String,
     val tabs: List<TabSpec>,
+    /** 账号页地址：登录入口，登录后能同步收藏/书架 */
+    val accountUrl: String = "",
 )
 
 object UserAgents {
